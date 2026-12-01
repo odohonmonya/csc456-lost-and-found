@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 4 - Product CRUD</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 800px; }
+        input { padding: 6px; margin: 3px 0; }
+        button { padding: 6px 10px; cursor: pointer; }
+        table { border-collapse: collapse; width: 100%; margin-top: 15px; }
+        th, td { border: 1px solid #ccc; padding: 6px; text-align: left; }
+        th { background: #2c3e50; color: white; }
+        #msg { font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Product CRUD</h1>
+
+    <form id="productForm">
+        <input type="hidden" id="id">
+        <input type="text" id="name" placeholder="Name" required>
+        <input type="text" id="category" placeholder="Category" required>
+        <input type="number" id="price" placeholder="Price" step="0.01" min="0" required>
+        <input type="text" id="warranty" placeholder="Warranty">
+        <button type="submit" id="saveBtn">Add Product</button>
+        <button type="button" onclick="resetForm()">Clear</button>
+    </form>
+
+    <p id="msg"></p>
+    <p>Total Items: <span id="total">0</span></p>
+
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Warranty</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+
+    <script src="app.js"></script>
+</body>
+</html>

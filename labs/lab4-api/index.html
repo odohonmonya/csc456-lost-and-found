@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Web Systems Lab 4</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        button, select { padding: 6px 10px; }
+        #total { font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Product Inventory System</h1>
+
+    <select id="category">
+        <option value="">All categories</option>
+        <option value="Laptops">Laptops</option>
+        <option value="Phones">Phones</option>
+        <option value="Audio">Audio</option>
+    </select>
+    <button onclick="fetchProducts()">Load Inventory from API</button>
+
+    <p>Total Items: <span id="total">0</span></p>
+    <ul id="product-list"></ul>
+
+    <script>
+        function fetchProducts() {
+            const listContainer = document.getElementById("product-list");
+            const category = document.getElementById("category").value;
+            let url = "api.php";
+            if (category != "") url += "?category=" + encodeURIComponent(category);
+
+            listContainer.innerHTML = "<li>Loading...</li>";
+
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    listContainer.innerHTML = "";
+                    document.getElementById("total").textContent = data.item_count;
+                    data.items.forEach(item => {
+                        let li = document.createElement("li");
+                        li.textContent = `${item.name} - $${item.price} (${item.category}, warranty: ${item.warranty})`;
+                        listContainer.appendChild(li);
+                    });
+                })
+                .catch(error => {
+                    listContainer.innerHTML = "<li>Error loading products</li>";
+                    console.error('Error fetching data:', error);
+                });
+        }
+    </script>
+</body>
+</html>
