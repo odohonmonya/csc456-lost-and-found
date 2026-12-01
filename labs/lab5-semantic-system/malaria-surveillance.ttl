@@ -1,0 +1,52 @@
+@prefix : <http://example.org/malaria-surveillance#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/malaria-surveillance> a owl:Ontology ;
+    rdfs:comment "Malaria surveillance ontology - Abel Onmonya Odoh (A00024091), CSC 456" .
+
+# Classes
+:Infectious_Disease a owl:Class .
+:Environmental_Factor a owl:Class .
+:Risk_Level a owl:Class .
+:Vector a owl:Class .
+:Location a owl:Class .
+
+:Infectious_Disease owl:disjointWith :Environmental_Factor, :Vector, :Risk_Level .
+
+# Object properties
+:isTransmittedBy a owl:ObjectProperty ;
+    rdfs:domain :Infectious_Disease ;
+    rdfs:range :Vector .
+
+:influencedBy a owl:ObjectProperty ;
+    rdfs:domain :Infectious_Disease ;
+    rdfs:range :Environmental_Factor .
+
+:hasRiskStatus a owl:ObjectProperty ;
+    rdfs:domain :Location ;
+    rdfs:range :Risk_Level .
+
+:affects a owl:ObjectProperty ;
+    rdfs:domain :Infectious_Disease ;
+    rdfs:range :Location .
+
+# Individuals
+:Malaria a owl:NamedIndividual, :Infectious_Disease ;
+    :isTransmittedBy :Anopheles ;
+    :influencedBy :High_Rainfall, :Stagnant_Water ;
+    :affects :Adamawa_State .
+
+:Anopheles a owl:NamedIndividual, :Vector .
+
+:High_Rainfall a owl:NamedIndividual, :Environmental_Factor .
+:Stagnant_Water a owl:NamedIndividual, :Environmental_Factor .
+
+:High a owl:NamedIndividual, :Risk_Level .
+:Medium a owl:NamedIndividual, :Risk_Level .
+:Low a owl:NamedIndividual, :Risk_Level .
+
+:Adamawa_State a owl:NamedIndividual, :Location ;
+    :hasRiskStatus :High .

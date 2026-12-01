@@ -1,0 +1,5 @@
+SELECT ?abstract WHERE {
+    <http://dbpedia.org/resource/Malaria>
+    <http://dbpedia.org/ontology/abstract> ?abstract .
+    FILTER (lang(?abstract) = "en")
+}

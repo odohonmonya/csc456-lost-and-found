@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Public Health Monitor</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 700px; }
+        #status-card { padding: 20px; border: 1px solid red; margin: 10px 0; }
+        .red-alert { background: #e74c3c; color: white; }
+        #abstract { font-size: 14px; line-height: 1.5; color: #333; }
+    </style>
+</head>
+<body>
+    <div id="dashboard">
+        <h2>Public Health Monitor</h2>
+        <p>Source: <span id="node-name"></span></p>
+        <p>Disease: <span id="disease"></span></p>
+
+        <div id="status-card">
+            <strong>Current Risk: </strong> <span id="risk-val"></span><br>
+            Rainfall: <span id="rainfall"></span><br>
+            Vector density: <span id="vector"></span>
+            <p id="alert"></p>
+        </div>
+
+        <h3>About Malaria (from DBpedia)</h3>
+        <p id="abstract">Loading...</p>
+    </div>
+
+    <script>
+        fetch('api-semantic.php' + location.search)
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('node-name').innerText = data.name;
+                document.getElementById('disease').innerText = data.disease || data.illness_type;
+                document.getElementById('risk-val').innerText = data.risk;
+                document.getElementById('rainfall').innerText = data.rainfall_level;
+                document.getElementById('vector').innerText = data.vector_density;
+
+                // rule: IF high rainfall AND high vector density THEN red alert
+                let card = document.getElementById('status-card');
+                if (data.rainfall_level == "High" && data.vector_density == "High") {
+                    card.classList.add('red-alert');
+                    document.getElementById('alert').innerText = "RED ALERT: high rainfall and high vector density";
+                } else {
+                    card.classList.remove('red-alert');
+                    document.getElementById('alert').innerText = "No alert";
+                }
+            })
+            .catch(err => {
+                document.getElementById('node-name').innerText = "Could not reach the API";
+            });
+
+        let query = `
+            SELECT ?abstract WHERE {
+                <http://dbpedia.org/resource/Malaria> <http://dbpedia.org/ontology/abstract> ?abstract .
+                FILTER (lang(?abstract) = "en")
+            }`;
+
+        fetch("https://dbpedia.org/sparql?query=" + encodeURIComponent(query) + "&format=application%2Fsparql-results%2Bjson")
+            .then(res => res.json())
+            .then(data => {
+                let rows = data.results.bindings;
+                document.getElementById('abstract').innerText =
+                    rows.length > 0 ? rows[0].abstract.value : "No abstract found";
+            })
+            .catch(err => {
+                document.getElementById('abstract').innerText = "Could not load data from DBpedia";
+            });
+    </script>
+</body>
+</html>
