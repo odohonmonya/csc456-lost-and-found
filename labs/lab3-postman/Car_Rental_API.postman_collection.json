@@ -1,0 +1,157 @@
+{
+  "info": {
+    "name": "Car Rental API",
+    "description": "Abel Onmonya Odoh (A00024091), CSC 456, Fall 2026",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Toyota cars",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Api-Key",
+            "value": "{{apiKey}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/cars?make=toyota",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cars"
+          ],
+          "query": [
+            {
+              "key": "make",
+              "value": "toyota"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Honda 2020",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Api-Key",
+            "value": "{{apiKey}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/cars?make=honda&year=2020",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cars"
+          ],
+          "query": [
+            {
+              "key": "make",
+              "value": "honda"
+            },
+            {
+              "key": "year",
+              "value": "2020"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Honda cars",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Api-Key",
+            "value": "{{apiKey}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/cars?make=honda",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cars"
+          ],
+          "query": [
+            {
+              "key": "make",
+              "value": "honda"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "SUV search",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Api-Key",
+            "value": "{{apiKey}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/cars?class=suv",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cars"
+          ],
+          "query": [
+            {
+              "key": "class",
+              "value": "suv"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "No API key (should fail)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/cars?make=toyota",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cars"
+          ],
+          "query": [
+            {
+              "key": "make",
+              "value": "toyota"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.api-ninjas.com/v1"
+    },
+    {
+      "key": "apiKey",
+      "value": "YOUR_API_NINJAS_KEY"
+    }
+  ]
+}

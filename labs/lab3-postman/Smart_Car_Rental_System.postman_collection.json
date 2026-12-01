@@ -1,0 +1,213 @@
+{
+  "info": {
+    "name": "Smart Car Rental System",
+    "description": "Abel Onmonya Odoh (A00024091), CSC 456, Fall 2026",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Search cars by make (variable)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Api-Key",
+            "value": "{{apiKey}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/cars?make={{make}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cars"
+          ],
+          "query": [
+            {
+              "key": "make",
+              "value": "{{make}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search cars by year",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Api-Key",
+            "value": "{{apiKey}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/cars?year=2018",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cars"
+          ],
+          "query": [
+            {
+              "key": "year",
+              "value": "2018"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search SUVs",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Api-Key",
+            "value": "{{apiKey}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/cars?class=suv",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cars"
+          ],
+          "query": [
+            {
+              "key": "class",
+              "value": "suv"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search fuel-efficient cars",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Api-Key",
+            "value": "{{apiKey}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/cars?min_comb_mpg=35",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cars"
+          ],
+          "query": [
+            {
+              "key": "min_comb_mpg",
+              "value": "35"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ford cars (Exercise 1)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Api-Key",
+            "value": "{{apiKey}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/cars?make=ford",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cars"
+          ],
+          "query": [
+            {
+              "key": "make",
+              "value": "ford"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Without API key",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/cars?make=toyota",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cars"
+          ],
+          "query": [
+            {
+              "key": "make",
+              "value": "toyota"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Invalid API key (Exercise 3)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Api-Key",
+            "value": "abc123invalidkey",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/cars?make=toyota",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cars"
+          ],
+          "query": [
+            {
+              "key": "make",
+              "value": "toyota"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.api-ninjas.com/v1"
+    },
+    {
+      "key": "apiKey",
+      "value": "YOUR_API_NINJAS_KEY"
+    },
+    {
+      "key": "make",
+      "value": "toyota"
+    }
+  ]
+}
