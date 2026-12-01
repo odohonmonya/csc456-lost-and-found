@@ -19,4 +19,6 @@ return [
     'allowed_email_domain' => 'aun.edu.ng',
     // Minutes of inactivity before the session expires.
     'session_idle_minutes' => 30,
+    // 'files' (normal hosting / XAMPP) or 'db' (serverless hosting like Vercel)
+    'session_store' => 'files',
 ];

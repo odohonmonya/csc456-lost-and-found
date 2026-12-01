@@ -19,7 +19,7 @@ CREATE TABLE users (
   created_at    TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT uq_users_email UNIQUE (email),
   CONSTRAINT ck_users_name  CHECK (CHAR_LENGTH(full_name) >= 2)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB /*T![auto_id_cache] AUTO_ID_CACHE=1 */;
 
 -- 2. Item categories (Electronics, Keys, ...)
 CREATE TABLE categories (
@@ -81,9 +81,8 @@ CREATE TABLE items (
     ON UPDATE CASCADE ON DELETE RESTRICT,
   INDEX ix_items_status_type (status, report_type),
   INDEX ix_items_category (category_id),
-  INDEX ix_items_location (location_id),
-  FULLTEXT INDEX ft_items_text (title, public_description)
-) ENGINE=InnoDB;
+  INDEX ix_items_location (location_id)
+) ENGINE=InnoDB /*T![auto_id_cache] AUTO_ID_CACHE=1 */;
 
 -- 6. Ownership claims on found items (moderated by admins)
 CREATE TABLE claims (
@@ -115,7 +114,7 @@ CREATE TABLE claims (
     ON UPDATE RESTRICT ON DELETE RESTRICT,
   INDEX ix_claims_status (status),
   INDEX ix_claims_claimant (claimant_id)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB /*T![auto_id_cache] AUTO_ID_CACHE=1 */;
 
 -- items.resolved_claim_id -> claims.id (added after claims exists: circular reference)
 ALTER TABLE items
@@ -137,6 +136,15 @@ CREATE TABLE status_history (
   CONSTRAINT fk_history_claim FOREIGN KEY (claim_id) REFERENCES claims(id) ON DELETE CASCADE,
   CONSTRAINT fk_history_user  FOREIGN KEY (changed_by) REFERENCES users(id) ON DELETE SET NULL,
   INDEX ix_history_item (item_id, changed_at)
+) ENGINE=InnoDB;
+
+-- 8. PHP sessions stored in the database (used on serverless hosting such as Vercel,
+--    where each request can run on a different machine)
+CREATE TABLE sessions (
+  id            VARCHAR(128) PRIMARY KEY,
+  data          MEDIUMBLOB NOT NULL,
+  last_activity INT UNSIGNED NOT NULL,
+  INDEX ix_sessions_activity (last_activity)
 ) ENGINE=InnoDB;
 
 -- Least-privilege application account (change the password before deploying)

@@ -6,13 +6,31 @@ function db(): PDO
     static $pdo = null;
     if ($pdo === null) {
         $c = $GLOBALS['CONFIG']['db'];
-        $dsn = "mysql:host={$c['host']};port={$c['port']};dbname={$c['name']};charset={$c['charset']}";
-        $pdo = new PDO($dsn, $c['user'], $c['pass'], [
-            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES   => false,   // real prepared statements
-        ]);
+        $pdo = db_connect($c, true);
     }
+    return $pdo;
+}
+
+function db_connect(array $c, bool $withDb): PDO
+{
+    $dsn = "mysql:host={$c['host']};port={$c['port']};charset={$c['charset']}" . ($withDb ? ";dbname={$c['name']}" : '');
+    $opts = [
+        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES   => false,   // real prepared statements
+    ];
+    // cloud databases (e.g. TiDB Cloud) need TLS
+    if (!empty($c['ssl'])) {
+        foreach (['/etc/pki/tls/certs/ca-bundle.crt', '/etc/ssl/certs/ca-certificates.crt', '/etc/ssl/cert.pem'] as $ca) {
+            if (is_file($ca)) {
+                $opts[PDO::MYSQL_ATTR_SSL_CA] = $ca;
+                break;
+            }
+        }
+        $opts[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
+    }
+    $pdo = new PDO($dsn, $c['user'], $c['pass'], $opts);
+    $pdo->exec("SET time_zone = '+01:00'");   // Lagos time
     return $pdo;
 }
 

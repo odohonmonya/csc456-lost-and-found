@@ -10,6 +10,22 @@ if (!is_file($configFile)) {
     $configFile = __DIR__ . '/../config/config.example.php';
 }
 $GLOBALS['CONFIG'] = require $configFile;
+
+// On hosting like Vercel the settings come from environment variables instead of config.php
+if (getenv('DB_HOST')) {
+    $GLOBALS['CONFIG']['db'] = [
+        'host'    => getenv('DB_HOST'),
+        'port'    => (int)(getenv('DB_PORT') ?: 3306),
+        'name'    => getenv('DB_NAME') ?: 'aun_lost_found',
+        'user'    => getenv('DB_USER'),
+        'pass'    => getenv('DB_PASS') ?: '',
+        'charset' => 'utf8mb4',
+        'ssl'     => getenv('DB_SSL') === '1',
+    ];
+    $GLOBALS['CONFIG']['force_https'] = getenv('FORCE_HTTPS') !== '0';
+    $GLOBALS['CONFIG']['session_store'] = 'db';
+}
+date_default_timezone_set('Africa/Lagos');
 define('BASE_URL', rtrim($GLOBALS['CONFIG']['base_url'], '/'));
 
 $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
@@ -26,11 +42,15 @@ require __DIR__ . '/AppError.php';
 require __DIR__ . '/Validator.php';
 require __DIR__ . '/ItemRepository.php';
 require __DIR__ . '/ClaimRepository.php';
+require __DIR__ . '/DbSessionHandler.php';
 
 if (PHP_SAPI !== 'cli') {
     ini_set('session.use_strict_mode', '1');
     ini_set('session.use_only_cookies', '1');
     session_name('aunlf_sid');
+    if (($GLOBALS['CONFIG']['session_store'] ?? 'files') === 'db') {
+        session_set_save_handler(new DbSessionHandler(), true);
+    }
     session_set_cookie_params([
         'lifetime' => 0,
         'path'     => '/',
