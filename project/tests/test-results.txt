@@ -1,0 +1,79 @@
+AUN Lost & Found — automated checks against http://127.0.0.1:8000
+
+F1a  PASS Registration rejects a non-AUN email
+          observed: HTTP 200, error shown
+F1b  PASS Registration with valid AUN email creates account and signs in
+          observed: HTTP 302 redirect
+F2a  PASS Sign-in with wrong password is refused
+          observed: HTTP 200, stays on sign-in form
+F2b  PASS Sign-in with correct password redirects with a session
+          observed: HTTP 302
+F3   PASS Directory keyword search (q=charger)
+          observed: HTTP 200, 1 result(s)
+F4   PASS Category + campus zone filter (join through locations to zones)
+          observed: HTTP 200, 1 result(s), all in zone/category
+F5a  PASS Create report: invalid input returns 422 with field errors
+          observed: HTTP 422, fields: title, public_description, event_date
+F5b  PASS Create report: valid input returns 201 and a reference
+          observed: HTTP 201, LF-0013
+F6   PASS Submit claim on a found item (201, item moves to under review)
+          observed: HTTP 201, claim #6, item under_review
+F7   PASS Duplicate pending claim is refused (409)
+          observed: HTTP 409 duplicate_claim
+F8   PASS Claim with too little evidence returns 422
+          observed: HTTP 422, {"ownership_evidence":"Describe something only the owner would know, in at least 20 characters."}
+F9   PASS GET /api/claims?mine=1 lists only my claims
+          observed: HTTP 200, ids 6,1,2
+F10a PASS Approve without confirming evidence is refused (422), nothing changes
+          observed: HTTP 422
+F10b PASS Admin approves claim: claim approved and item resolved in one transaction
+          observed: HTTP 200, claim approved, item resolved
+F10c PASS Competing pending claim was rejected automatically
+          observed: claim #7 rejected
+F11  PASS Invalid status transition (approved -> rejected) is refused (409)
+          observed: HTTP 409
+F12  PASS Persistence: new session sees item 1 as resolved
+          observed: status resolved
+F13  PASS Resolved-item history lists item 1
+          observed: 3 resolved item(s)
+F14  PASS SOAP GetPublicItemStatus(3) returns parsable XML with status
+          observed: HTTP 200, <status>resolved</status>, no private details
+F15  PASS SOAP hides withdrawn item 12 with a NotFound fault (same rule as REST)
+          observed: HTTP 500, Fault Client.NotFound
+
+S1   PASS Unauthenticated POST /api/claims is refused (401)
+          observed: HTTP 401
+S1b  PASS Unauthenticated visit to admin page redirects to sign-in
+          observed: HTTP 302
+S2   PASS Wrong role: member cannot approve a claim (403)
+          observed: HTTP 403
+S2b  PASS Wrong role: member cannot read the moderation queue (403)
+          observed: HTTP 403
+S3   PASS Another user's claim is not readable (404, evidence not leaked)
+          observed: HTTP 404
+S3b  PASS Another user's claim cannot be withdrawn (403)
+          observed: HTTP 403
+S3c  PASS Another user's report cannot be withdrawn (403)
+          observed: HTTP 403
+S4   PASS SQL injection text in search is treated as plain text
+          observed: HTTP 200, total 0
+S4b  PASS SQL injection text in a filter matches nothing
+          observed: total 0
+S5   PASS Script input is stored as text and escaped on output
+          observed: item #14 rendered as &lt;script&gt;
+S6a  PASS Missing CSRF token is refused (403 csrf_invalid)
+          observed: HTTP 403
+S6b  PASS Invalid CSRF token is refused (403 csrf_invalid)
+          observed: HTTP 403
+E1   PASS Public item view omits private details and reporter identity
+          observed: keys: id,reference,type,title,description,category,location,zone,eventDate,status,statusLabel,reportedAt,resolvedAt,claimable
+E2   PASS A claimant does not see the private details they must match
+          observed: privateDetails absent
+E3   PASS Searching for a value from private evidence finds nothing
+          observed: total 0
+E4   PASS Only an administrator can close an item (reporter gets 403)
+          observed: HTTP 403
+E5   PASS Admin queue shows evidence next to private details for comparison
+          observed: HTTP 200, 2 pending
+
+37 of 37 checks passed.
