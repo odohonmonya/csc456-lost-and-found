@@ -1,0 +1,138 @@
+# Abel Onmonya Odoh (A00024091), CSC 456, Fall 2026
+# AUN Campus Lost & Found: public knowledge graph (generated 2026-10-10)
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix lf:   <https://lostfound.aun.edu.ng/ontology#> .
+@prefix item: <https://lostfound.aun.edu.ng/id/item/> .
+@prefix cat:  <https://lostfound.aun.edu.ng/id/category/> .
+@prefix loc:  <https://lostfound.aun.edu.ng/id/location/> .
+@prefix zone: <https://lostfound.aun.edu.ng/id/zone/> .
+
+# ---------- Vocabulary: classes ----------
+lf:Item        a rdfs:Class ; rdfs:label "Item" .
+lf:FoundItem   a rdfs:Class ; rdfs:subClassOf lf:Item ; rdfs:label "Found item" .
+lf:LostItem    a rdfs:Class ; rdfs:subClassOf lf:Item ; rdfs:label "Lost item" .
+lf:Category    a rdfs:Class ; rdfs:label "Category" .
+lf:Location    a rdfs:Class ; rdfs:label "Campus location" .
+lf:CampusZone  a rdfs:Class ; rdfs:label "Campus zone" .
+lf:ItemStatus  a rdfs:Class ; rdfs:label "Item status" .
+
+# ---------- Vocabulary: properties ----------
+lf:inCategory a rdf:Property ; rdfs:domain lf:Item ; rdfs:range lf:Category ; rdfs:label "in category" .
+lf:reportedAt a rdf:Property ; rdfs:domain lf:Item ; rdfs:range lf:Location ; rdfs:label "lost or found at" .
+lf:inZone     a rdf:Property ; rdfs:domain lf:Location ; rdfs:range lf:CampusZone ; rdfs:label "in campus zone" .
+lf:hasStatus  a rdf:Property ; rdfs:domain lf:Item ; rdfs:range lf:ItemStatus ; rdfs:label "has status" .
+lf:reference  a rdf:Property ; rdfs:domain lf:Item ; rdfs:range xsd:string ; rdfs:label "reference" .
+lf:eventDate  a rdf:Property ; rdfs:domain lf:Item ; rdfs:range xsd:date ; rdfs:label "date lost or found" .
+
+# ---------- Statuses ----------
+lf:Open        a lf:ItemStatus ; rdfs:label "open" .
+lf:UnderReview a lf:ItemStatus ; rdfs:label "under review" .
+lf:Resolved    a lf:ItemStatus ; rdfs:label "resolved" .
+
+# ---------- Campus zones ----------
+zone:academic-core a lf:CampusZone ; rdfs:label "Academic core" .
+zone:residential a lf:CampusZone ; rdfs:label "Residential" .
+zone:sports-recreation a lf:CampusZone ; rdfs:label "Sports & recreation" .
+zone:admin-services a lf:CampusZone ; rdfs:label "Admin & services" .
+
+# ---------- Locations ----------
+loc:main-library a lf:Location ; rdfs:label "Main Library" ; lf:inZone zone:academic-core .
+loc:sitc-building a lf:Location ; rdfs:label "SITC Building" ; lf:inZone zone:academic-core .
+loc:lecture-halls a lf:Location ; rdfs:label "Lecture Hall Complex" ; lf:inZone zone:academic-core .
+loc:cafeteria a lf:Location ; rdfs:label "Cafeteria" ; lf:inZone zone:admin-services .
+loc:student-affairs a lf:Location ; rdfs:label "Student Affairs Office" ; lf:inZone zone:admin-services .
+loc:male-hostel-a a lf:Location ; rdfs:label "Male Hostel Block A" ; lf:inZone zone:residential .
+loc:female-hostel-b a lf:Location ; rdfs:label "Female Hostel Block B" ; lf:inZone zone:residential .
+loc:sports-complex a lf:Location ; rdfs:label "Sports Complex" ; lf:inZone zone:sports-recreation .
+loc:football-pitch a lf:Location ; rdfs:label "Football Pitch" ; lf:inZone zone:sports-recreation .
+
+# ---------- Categories ----------
+cat:electronics a lf:Category ; rdfs:label "Electronics" .
+cat:id-cards a lf:Category ; rdfs:label "ID & cards" .
+cat:keys a lf:Category ; rdfs:label "Keys" .
+cat:bags a lf:Category ; rdfs:label "Bags" .
+cat:books a lf:Category ; rdfs:label "Books & stationery" .
+cat:clothing a lf:Category ; rdfs:label "Clothing" .
+cat:accessories a lf:Category ; rdfs:label "Jewelry & accessories" .
+cat:other a lf:Category ; rdfs:label "Other" .
+
+# ---------- Items (public fields only; withdrawn reports excluded) ----------
+item:LF-0001 a lf:FoundItem ;
+    rdfs:label "Black laptop charger" ;
+    lf:reference "LF-0001" ;
+    lf:inCategory cat:electronics ;
+    lf:reportedAt loc:main-library ;
+    lf:hasStatus lf:Open ;
+    lf:eventDate "2026-09-28"^^xsd:date .
+item:LF-0002 a lf:FoundItem ;
+    rdfs:label "AUN student ID card" ;
+    lf:reference "LF-0002" ;
+    lf:inCategory cat:id-cards ;
+    lf:reportedAt loc:cafeteria ;
+    lf:hasStatus lf:UnderReview ;
+    lf:eventDate "2026-10-01"^^xsd:date .
+item:LF-0003 a lf:FoundItem ;
+    rdfs:label "Blue Samsung phone in clear case" ;
+    lf:reference "LF-0003" ;
+    lf:inCategory cat:electronics ;
+    lf:reportedAt loc:sitc-building ;
+    lf:hasStatus lf:Resolved ;
+    lf:eventDate "2026-09-20"^^xsd:date .
+item:LF-0004 a lf:LostItem ;
+    rdfs:label "Three keys on a red lanyard" ;
+    lf:reference "LF-0004" ;
+    lf:inCategory cat:keys ;
+    lf:reportedAt loc:male-hostel-a ;
+    lf:hasStatus lf:Open ;
+    lf:eventDate "2026-10-03"^^xsd:date .
+item:LF-0005 a lf:FoundItem ;
+    rdfs:label "Grey backpack with laptop sleeve" ;
+    lf:reference "LF-0005" ;
+    lf:inCategory cat:bags ;
+    lf:reportedAt loc:lecture-halls ;
+    lf:hasStatus lf:Open ;
+    lf:eventDate "2026-10-05"^^xsd:date .
+item:LF-0006 a lf:FoundItem ;
+    rdfs:label "Calculus textbook" ;
+    lf:reference "LF-0006" ;
+    lf:inCategory cat:books ;
+    lf:reportedAt loc:main-library ;
+    lf:hasStatus lf:Open ;
+    lf:eventDate "2026-10-02"^^xsd:date .
+item:LF-0007 a lf:FoundItem ;
+    rdfs:label "Navy AUN hoodie" ;
+    lf:reference "LF-0007" ;
+    lf:inCategory cat:clothing ;
+    lf:reportedAt loc:sports-complex ;
+    lf:hasStatus lf:Open ;
+    lf:eventDate "2026-09-30"^^xsd:date .
+item:LF-0008 a lf:LostItem ;
+    rdfs:label "Silver wristwatch" ;
+    lf:reference "LF-0008" ;
+    lf:inCategory cat:accessories ;
+    lf:reportedAt loc:football-pitch ;
+    lf:hasStatus lf:Open ;
+    lf:eventDate "2026-09-27"^^xsd:date .
+item:LF-0009 a lf:FoundItem ;
+    rdfs:label "Single car key" ;
+    lf:reference "LF-0009" ;
+    lf:inCategory cat:keys ;
+    lf:reportedAt loc:student-affairs ;
+    lf:hasStatus lf:Resolved ;
+    lf:eventDate "2026-09-15"^^xsd:date .
+item:LF-0010 a lf:FoundItem ;
+    rdfs:label "White wireless earbuds case" ;
+    lf:reference "LF-0010" ;
+    lf:inCategory cat:electronics ;
+    lf:reportedAt loc:female-hostel-b ;
+    lf:hasStatus lf:UnderReview ;
+    lf:eventDate "2026-10-06"^^xsd:date .
+item:LF-0011 a lf:FoundItem ;
+    rdfs:label "Glasses in a brown case" ;
+    lf:reference "LF-0011" ;
+    lf:inCategory cat:accessories ;
+    lf:reportedAt loc:cafeteria ;
+    lf:hasStatus lf:Open ;
+    lf:eventDate "2026-10-04"^^xsd:date .

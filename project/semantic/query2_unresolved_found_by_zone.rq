@@ -1,0 +1,25 @@
+# Abel Onmonya Odoh (A00024091), CSC 456, Fall 2026
+# Query 2: Which unresolved found items were reported at locations in a selected campus zone?
+# Joins two relationships: item --lf:reportedAt--> location --lf:inZone--> zone.
+# Change the VALUES line to select another zone (e.g. zone:residential).
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX lf:   <https://lostfound.aun.edu.ng/ontology#>
+PREFIX zone: <https://lostfound.aun.edu.ng/id/zone/>
+
+SELECT ?reference ?title ?locationName ?zoneName ?statusName
+WHERE {
+  VALUES ?zone { zone:academic-core }
+
+  ?item a lf:FoundItem ;
+        lf:reportedAt ?location ;
+        lf:hasStatus  ?status ;
+        lf:reference  ?reference ;
+        rdfs:label    ?title .
+  ?location lf:inZone ?zone ;
+            rdfs:label ?locationName .
+  ?zone   rdfs:label ?zoneName .
+  ?status rdfs:label ?statusName .
+
+  FILTER NOT EXISTS { ?item lf:hasStatus lf:Resolved }
+}
+ORDER BY ?locationName ?reference

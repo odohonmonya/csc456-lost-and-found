@@ -1,0 +1,20 @@
+AUN Lost & Found: SPARQL results
+==================================
+
+Triples: 174
+Distinct subject resources: 48
+Classes (rdfs:Class): 7
+Instance resources: 35
+
+Query 1 (query1_unresolved_found_by_category.rq): 2 row(s)
+reference | title | categoryName | statusName | eventDate
+------------------------------------------------------------
+LF-0010 | White wireless earbuds case | Electronics | under review | 2026-10-06
+LF-0001 | Black laptop charger | Electronics | open | 2026-09-28
+
+Query 2 (query2_unresolved_found_by_zone.rq): 3 row(s)
+reference | title | locationName | zoneName | statusName
+------------------------------------------------------------
+LF-0005 | Grey backpack with laptop sleeve | Lecture Hall Complex | Academic core | open
+LF-0001 | Black laptop charger | Main Library | Academic core | open
+LF-0006 | Calculus textbook | Main Library | Academic core | open

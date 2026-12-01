@@ -1,0 +1,23 @@
+# Abel Onmonya Odoh (A00024091), CSC 456, Fall 2026
+# Query 1: Which unresolved found items belong to a selected category?
+# Change the VALUES line to select another category (e.g. cat:keys).
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX lf:   <https://lostfound.aun.edu.ng/ontology#>
+PREFIX cat:  <https://lostfound.aun.edu.ng/id/category/>
+
+SELECT ?reference ?title ?categoryName ?statusName ?eventDate
+WHERE {
+  VALUES ?category { cat:electronics }
+
+  ?item a lf:FoundItem ;
+        lf:inCategory ?category ;
+        lf:hasStatus  ?status ;
+        lf:reference  ?reference ;
+        rdfs:label    ?title ;
+        lf:eventDate  ?eventDate .
+  ?category rdfs:label ?categoryName .
+  ?status   rdfs:label ?statusName .
+
+  FILTER (?status != lf:Resolved)
+}
+ORDER BY DESC(?eventDate)
