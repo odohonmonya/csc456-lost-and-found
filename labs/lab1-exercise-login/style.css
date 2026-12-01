@@ -1,0 +1,98 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Times New Roman", Times, serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #2f6fd6, #5a4fb0, #7a3f96, #8e3478);
+    padding: 20px;
+}
+
+.container {
+    background: #fafafa;
+    width: 450px;
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 36px;
+    padding: 25px 0 20px;
+    border-bottom: 1px solid #ccc;
+}
+
+form {
+    padding: 20px 45px 30px;
+}
+
+.field {
+    margin: 25px 0 30px;
+}
+
+.field input {
+    width: 100%;
+    border: none;
+    border-bottom: 2px solid #aaa;
+    background: transparent;
+    padding: 8px 5px;
+    font-family: inherit;
+    font-size: 18px;
+    outline: none;
+}
+
+.field input:focus {
+    border-bottom-color: #5a4fb0;
+}
+
+.forgot {
+    display: block;
+    color: #999;
+    font-size: 17px;
+    text-decoration: none;
+    margin-bottom: 25px;
+}
+
+.forgot:hover {
+    color: #5a4fb0;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    background: #e8e8e8;
+    border: 2px solid #555;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #d8d8d8;
+}
+
+.signup {
+    text-align: center;
+    color: #666;
+    font-size: 17px;
+    margin-top: 35px;
+}
+
+.signup a {
+    color: #3a9ad9;
+    text-decoration: none;
+}
+
+#error {
+    text-align: center;
+    color: red;
+    margin-top: 10px;
+}
