@@ -1,0 +1,11 @@
+Options -Indexes
+DirectoryIndex index.php
+
+RewriteEngine On
+
+# Uncomment on the deployed server to force HTTPS
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# /api/items, /api/claims/5 ... -> api/index.php (the REST front controller)
+RewriteRule ^api(/.*)?$ api/index.php [QSA,L]
