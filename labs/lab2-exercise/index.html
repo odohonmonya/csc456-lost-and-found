@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lab 2 Exercise - JSON and XML</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .box { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; }
+        table { border-collapse: collapse; margin-top: 10px; }
+        td, th { border: 1px solid #ccc; padding: 5px 10px; text-align: left; }
+        th { background: #eee; }
+        button { padding: 7px 12px; margin: 3px; }
+        .err { color: red; }
+    </style>
+</head>
+<body>
+
+<h2>Exchange Rates (NBP public API)</h2>
+<p>The National Bank of Poland API returns the same data as JSON or XML, depending on <code>?format=</code>.</p>
+
+<div class="box">
+    <button onclick="loadRatesJSON()">Load as JSON</button>
+    <button onclick="loadRatesXML()">Load as XML</button>
+    <p id="rateStatus"></p>
+    <div id="rates"></div>
+</div>
+
+<h2>Library (data.json and data.xml)</h2>
+<div class="box">
+    <button onclick="loadBookJSON()">Load data.json</button>
+    <button onclick="loadBooksXML()">Load data.xml</button>
+    <p id="bookStatus"></p>
+    <ul id="books"></ul>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

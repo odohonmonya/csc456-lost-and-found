@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AJAX Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        input { padding: 6px; width: 220px; }
+        button { padding: 7px 12px; }
+        #status { color: #888; }
+    </style>
+</head>
+<body>
+
+<h2>Users List</h2>
+
+<button onclick="loadUsers()">Load Users</button>
+<input type="text" id="search" placeholder="Filter by name" onkeyup="filterUsers()">
+
+<p id="status"></p>
+<ul id="userList"></ul>
+
+<script src="script.js"></script>
+</body>
+</html>
