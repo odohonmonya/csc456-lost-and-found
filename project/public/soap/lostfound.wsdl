@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Service contract: AUN Lost & Found public item status (SOAP 1.1, document/literal).
+  One read-only operation. Returns public fields only, matching GET /api/items/{id} for an anonymous user.
+  Faults: Client.InvalidItemId (itemId < 1), Client.NotFound (no such item, or withdrawn).
+-->
+<definitions name="LostFoundStatus"
+  targetNamespace="urn:aun:lostfound"
+  xmlns:tns="urn:aun:lostfound"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns="http://schemas.xmlsoap.org/wsdl/">
+
+  <types>
+    <xsd:schema targetNamespace="urn:aun:lostfound" elementFormDefault="qualified">
+      <xsd:element name="GetPublicItemStatusRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="itemId" type="xsd:int"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetPublicItemStatusResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="itemId"      type="xsd:int"/>
+            <xsd:element name="reference"   type="xsd:string"/>
+            <xsd:element name="title"       type="xsd:string"/>
+            <xsd:element name="reportType"  type="xsd:string"/>
+            <xsd:element name="status"      type="xsd:string"/>
+            <xsd:element name="statusLabel" type="xsd:string"/>
+            <xsd:element name="category"    type="xsd:string"/>
+            <xsd:element name="location"    type="xsd:string"/>
+            <xsd:element name="campusZone"  type="xsd:string"/>
+            <xsd:element name="eventDate"   type="xsd:date"/>
+            <xsd:element name="resolvedOn"  type="xsd:date" minOccurs="0"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </types>
+
+  <message name="GetPublicItemStatusInput">
+    <part name="parameters" element="tns:GetPublicItemStatusRequest"/>
+  </message>
+  <message name="GetPublicItemStatusOutput">
+    <part name="parameters" element="tns:GetPublicItemStatusResponse"/>
+  </message>
+
+  <portType name="LostFoundStatusPortType">
+    <operation name="GetPublicItemStatus">
+      <documentation>Public status of one lost or found item. Read-only.</documentation>
+      <input message="tns:GetPublicItemStatusInput"/>
+      <output message="tns:GetPublicItemStatusOutput"/>
+    </operation>
+  </portType>
+
+  <binding name="LostFoundStatusBinding" type="tns:LostFoundStatusPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="GetPublicItemStatus">
+      <soap:operation soapAction="urn:aun:lostfound#GetPublicItemStatus"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+  </binding>
+
+  <service name="LostFoundStatusService">
+    <port name="LostFoundStatusPort" binding="tns:LostFoundStatusBinding">
+      <soap:address location="http://localhost:8000/soap/server.php"/>
+    </port>
+  </service>
+</definitions>
